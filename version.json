@@ -1,0 +1,7 @@
+{
+  "latest_version": "1.0.0",
+  "release_date": "2026-12-30",
+  "changelog": "- Phat hanh phien ban nen tang ISO-HODAP v1.0.0\n- Dong bo 17 Layer chuan Thuy loi - Ho dap, 10 mau Hatch dia chat\n- Khung ten A3, A1 chuan co Attribute va tu dong gan DIMSCALE, LTSCALE",
+  "download_url": "https://github.com/TLU-NuNu/ISO-HODAP-Tool/releases/download/v1.0.0/Tool_v1.0.0.zip",
+  "broadcast_msg": "Thong bao: Toan phong ap dung thong nhat bo chuan AutoCAD ISO-HODAP v1.0.0."
+}
