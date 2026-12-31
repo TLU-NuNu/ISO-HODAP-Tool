@@ -1,7 +1,7 @@
 {
-    "version":  "1.1.0",
+    "version":  "1.2.0",
     "date":  "2026-12-31",
-    "zipFile":  "ISO-HODAP-v1.1.0-AutoCAD.zip",
+    "zipFile":  "ISO-HODAP-v1.2.0-AutoCAD.zip",
     "downloadUrl":  "",
-    "notes":  "- Bo sung thanh cong cu 12 bieu tuong mau ISO-HODAP (Toolbar + MenuBar chinh hang Autodesk)\n- Them bang dieu chinh Layer, Mau, Be day net, LTSCALE (lenh CAIDAT)\n- Tu dong cai goi ISOHODAP.bundle cho AutoCAD 2012-2025+ va Menu_Phong.mnu cho AutoCAD 2007\n- Co che duyet ky so RSA-2048 qua duyet.txt tren GitHub (giong KQMAPVIET)"
+    "notes":  "- NANG CAP LON v1.2.0 — KIEN TRUC 5 HANG MUC + TIENG VIET CO DAU + HINH MINH HOA TRUC TIEP:\n- Bang Dieu Khien Trung Tam (lenh ISOHODAP) chia 5 the: 1.Thiet ke, 2.Trinh bay, 3.Khung ban ve, 4.QA/QC \u0026 In PDF, 5.He thong.\n- Hang muc 1 (Thiet ke): Bang Layer cot thang hang tam tap, bang mau ACI nhanh, Bo mau Preset, Khoa chot chuan, cai dat Dim/Text, hinh minh hoa nen den CAD + lenh LAYCHUAN.\n- Hang muc 2 (Trinh bay): To Hatch Dia chat xem truoc net that + Tu ve Bang Chu Giai (CHUGIAI), Cao do tu tinh (KHCAODO), Taluy tu tinh he so m (KHTALUY), Thuoc Cao Trinh doc (THUOCCD).\n- Hang muc 3 (Khung ban ve): Ho tro A4/A3/A2/A1/A0 + khung DWG rieng, hinh minh hoa song dong, tu nho du an, tu tang ky hieu, danh so (DANHSO), xuat Danh muc CAD \u0026 Excel (DANHMUC).\n- Hang muc 4 (QA/QC \u0026 In): Quet loi (QUETCHUAN), Tu sua ByLayer \u0026 Don rac (DONBANVE), In PDF hang loat theo khung ten (INNHANH).\n- Thanh cong cu thu gon con 7 nut mau sac net \u0026 Menu phan cap 5 nhanh con."
 }
