@@ -1,7 +1,7 @@
 {
-    "version":  "1.4.0",
+    "version":  "1.5.0",
     "date":  "2026-12-31",
-    "zipFile":  "ISO-HODAP-v1.4.0-AutoCAD.zip",
+    "zipFile":  "ISO-HODAP-v1.5.0-AutoCAD.zip",
     "downloadUrl":  "",
-    "notes":  "- Bộ chuẩn mới cho công trình thủy: 75 lớp, 63 mẫu tô, 129 Block, khung tên A4 đến A0\n- Phông Unicode nét mảnh (Segoe UI Light)\n- Vẽ theo mét hoặc milimét, ký hiệu tự theo tỷ lệ (lệnh TYLE)\n- Cập nhật Block trong bản vẽ cũ (lệnh THAYKHOI)\n- In PDF đúng khổ A4 đến A0\n- Bộ chuẩn do tác giả ký, máy khác chỉ dùng"
+    "notes":  "- Bộ chuẩn làm lại theo mẫu trình bày CENCO: 85 lớp, 64 mẫu tô, 146 Block, khung tên A4 đến A0\n- Giao diện mới: cột mục bên trái, xem trước nét thật, mẫu tô, Block và khung tên\n- Khung tên có thêm chủ đầu tư, tư vấn, lần xuất bản, chủ trì\n- Lệnh mới GHICHU\n- INNHANH in PDF không còn bật trình duyệt\n- Sửa lỗi cập nhật từ v1.3.0 còn giữ ToolManager cũ\n- Bộ cài kiểm tra AutoCAD đang mở, cất bản cũ trước khi chép và báo tên tệp chép hỏng"
 }
