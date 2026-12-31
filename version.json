@@ -1,7 +1,7 @@
 {
-    "version":  "1.2.0",
+    "version":  "1.3.0",
     "date":  "2026-12-31",
-    "zipFile":  "ISO-HODAP-v1.2.0-AutoCAD.zip",
+    "zipFile":  "ISO-HODAP-v1.3.0-AutoCAD.zip",
     "downloadUrl":  "",
-    "notes":  "- NANG CAP LON v1.2.0 — KIEN TRUC 5 HANG MUC + TIENG VIET CO DAU + HINH MINH HOA TRUC TIEP:\n- Bang Dieu Khien Trung Tam (ISOHODAP) chia 5 the lon: 1.Thiet ke, 2.Trinh bay, 3.Khung ban ve, 4.QA/QC \u0026 In PDF, 5.He thong.\n- Hang muc 1A (Layer): Bang cot thang hang tam tap, bang mau ACI nhanh, Bo mau Preset, Khoa chot chuan, cai dat Dim/Text, hinh minh hoa nen den CAD + LAYCHUAN.\n- Hang muc 1B (Net ve Dam/Nhat TCVN): Bang quy uoc be day \u0026 do dam muc (20-100%), hinh mo phong to giay in trang va nut tu dong xuat lai file NetIn_Chuan.ctb cho moi doi AutoCAD.\n- Hang muc 2 (Trinh bay): To Hatch Dia chat xem truoc net that + Bang Chu Giai (CHUGIAI), Cao do tu tinh (KHCAODO), Taluy tu tinh he so m (KHTALUY), Thuoc Cao Trinh doc (THUOCCD).\n- Hang muc 3 (Khung ban ve): Ho tro A4/A3/A2/A1/A0 + khung DWG rieng, hinh minh hoa song dong, nho du an, tu tang ky hieu, DANHSO, DANHMUC (CAD \u0026 Excel).\n- Hang muc 4 (QA/QC \u0026 In): QUETCHUAN, DONBANVE (ep ByLayer + PURGE + AUDIT), INNHANH (In PDF hang loat voi NetIn_Chuan.ctb).\n- Thanh cong cu thu gon con 7 nut mau sac net \u0026 Menu phan cap 5 nhanh con."
+    "notes":  "- Thay bo 7 bieu tuong thanh cong cu trong suot chuan AutoCAD (khong con kieu nhua AI)\n- Thiet ke lai giao dien bang 5 hang muc chuan mat AutoCAD (o mau ACI 12x12 that, nen Model #212830 co truc UCS, xem truoc Hatch nen trang)\n- Tu dong quet toan bo duong net (.lin), mau to Hatch (.pat), phong chu (.shx \u0026 .ttf) cua cac doi AutoCAD cai tren may\n- Nap chuan Layer / Linetype / Textstyle / Dimstyle tu Ban ve Mau (.dwg / .dwt -\u003e Master_Standard.dwg chuan CAD 2007+)\n- Thu vien Block chuan phong: nap 1/nhieu file .dwg hoac tach hang loat tat ca Block tu 1 ban ve .dwg + xem truoc 2D va chen nhanh"
 }
