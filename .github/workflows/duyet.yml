@@ -1,0 +1,169 @@
+# Duyệt máy khách ISO-HODAP bằng điện thoại: mở thẻ Actions, chọn "Duyệt máy", bấm Run workflow.
+# Khóa ký nằm trong Secrets của kho, tên KHOA_KY. Tệp này không chứa khóa.
+name: Duyệt máy
+run-name: ${{ inputs.viec }} ${{ inputs.ma_may }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ma_may:
+        description: Mã máy khách gửi (CAD-XXXX-XXXX-XXXX)
+        required: true
+        type: string
+      ten_khach:
+        description: Tên khách, phòng ban (hiện công khai trên GitHub)
+        required: false
+        type: string
+      thoi_han:
+        description: Thời hạn
+        type: choice
+        default: 1 năm
+        options: [1 tháng, 3 tháng, 6 tháng, 1 năm, 2 năm, Vĩnh viễn]
+      viec:
+        description: Việc cần làm
+        type: choice
+        default: Duyệt
+        options: [Duyệt, Thu hồi]
+
+permissions:
+  contents: write
+
+concurrency: duyet-may
+
+jobs:
+  duyet:
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ký và ghi danh sách
+        shell: python3 {0}
+        env:
+          MA_MAY: ${{ inputs.ma_may }}
+          TEN_KHACH: ${{ inputs.ten_khach }}
+          THOI_HAN: ${{ inputs.thoi_han }}
+          VIEC: ${{ inputs.viec }}
+          KHOA_KY: ${{ secrets.KHOA_KY }}
+          TOKEN: ${{ github.token }}
+        run: |
+          import base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
+          from datetime import datetime, timedelta, timezone
+
+          MAY_TAC_GIA = "CAD-B044-7ACD-D353"
+          CONG_KHAI = """-----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApki5W9OOX8WJrLS9OYyR
+          Y9egXm883dwsqNWN8gAXb+aWTLY2bM2F0tpXWGcnAK/yY1hoXe1/ZwFDaVLOwQ2n
+          JrIpmz13aStX24jVs5pfdItTxp4M2WyGLCx26k613ghbFtoMrs4CLlyYQ/2oUbLp
+          stiiwgj7Y7vOjMGoYeO4znSk3OwejCM54Ztoosx14YD7uO24yIG11QkCMQuyzkIb
+          9r0rk7hkEEMoYg2+Pj6IqO9x//shcoyUcwobs9dzlRqjYheKX1CDoPl2EmYKqXAT
+          KRvuXvimWhvwP4UWKejZp7tO/QL64FjVcxbWPLj0G8WXL3T/tfKSTcz7N+5Zpzs1
+          SQIDAQAB
+          -----END PUBLIC KEY-----
+          """
+          DAU = [
+              "# DANH SACH DUYET ISO-HODAP",
+              "# Moi dong: MA_MAY,HAN,CHU_KY. Chu ky RSA-2048 do tac gia ky, sua tay thi dong do khong con hieu luc.",
+              '# Them hoac thu hoi quyen bang chuong trinh "DUYET_MAY_KHACH.exe" tren may tac gia.',
+              "",
+          ]
+          API = f"{os.environ['GITHUB_API_URL']}/repos/{os.environ['GITHUB_REPOSITORY']}/contents/duyet.txt"
+          NHANH = os.environ["GITHUB_REF_NAME"]
+
+
+          def bao(chu):
+              print(chu)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                  f.write(chu + "\n\n")
+
+
+          def dung(chu):
+              bao("❌ " + chu)
+              sys.exit(1)
+
+
+          def goi(url, method="GET", than=None):
+              r = urllib.request.Request(url, method=method, data=json.dumps(than).encode() if than else None, headers={
+                  "Authorization": "Bearer " + os.environ["TOKEN"], "Accept": "application/vnd.github+json", "User-Agent": "ISO-HODAP-Duyet"})
+              with urllib.request.urlopen(r, timeout=30) as f:
+                  return json.load(f)
+
+
+          def ky(thong_diep):
+              khoa = os.environ["KHOA_KY"].replace("\r", "").strip() + "\n"
+              if "PRIVATE KEY" not in khoa:
+                  dung("Chưa có khóa ký. Vào Settings, Secrets and variables, Actions, tạo secret tên KHOA_KY.")
+              with tempfile.TemporaryDirectory() as td:
+                  def ghi(ten, data):
+                      p = os.path.join(td, ten)
+                      with open(os.open(p, os.O_WRONLY | os.O_CREAT, 0o600), "wb") as f:
+                          f.write(data)
+                      return p
+                  m, k, c, s = ghi("m", thong_diep), ghi("k", khoa.encode()), ghi("c", CONG_KHAI.encode()), os.path.join(td, "s")
+                  if subprocess.run(["openssl", "dgst", "-sha256", "-sign", k, "-out", s, m], capture_output=True).returncode:
+                      dung("Khóa trong KHOA_KY không đọc được. Hãy dán lại toàn bộ nội dung private_key.pem.")
+                  if subprocess.run(["openssl", "dgst", "-sha256", "-verify", c, "-signature", s, m], capture_output=True).returncode:
+                      dung("KHOA_KY không phải khóa của ISO-HODAP. Hãy dán đúng tệp private_key.pem (không phải khoa_chuan_phong.pem).")
+                  with open(s, "rb") as f:
+                      return base64.b64encode(f.read()).decode()
+
+
+          def doc(chu):
+              ds, ten = [], ""
+              for dong in map(str.strip, chu.splitlines()):
+                  if dong.startswith("#"):
+                      t = dong.lstrip("#").strip()
+                      if t.upper().startswith("KHACH:"):
+                          ten = t[6:].strip()
+                      continue
+                  p = [x.strip() for x in dong.split(",", 2)]
+                  if len(p) == 3:
+                      ds.append((p[0].upper(), p[1].lower(), p[2], ten))
+                  ten = ""
+              return ds
+
+
+          def viet(ds):
+              ra = list(DAU)
+              for ma, han, ck, ten in ds:
+                  ra += [f"# KHACH: {ten}"] if ten else []
+                  ra.append(f"{ma},{han},{ck}")
+              return "\n".join(ra).rstrip() + "\n"
+
+
+          m = re.search(r"CAD-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}(?![A-F0-9])", os.environ["MA_MAY"].upper())
+          if not m:
+              dung("Mã máy sai. Mã đúng có dạng CAD-XXXX-XXXX-XXXX, chỉ gồm số và chữ A đến F.")
+          ma, thu_hoi = m.group(0), os.environ["VIEC"] == "Thu hồi"
+          if ma == MAY_TAC_GIA:
+              dung("Đây là máy tác giả, không sửa từ điện thoại để tránh tự khóa máy mình.")
+          ten = " ".join(os.environ["TEN_KHACH"].split())[:80]
+          if not thu_hoi:
+              so_ngay = {"1 tháng": 30, "3 tháng": 90, "6 tháng": 180, "1 năm": 365, "2 năm": 730}.get(os.environ["THOI_HAN"])
+              han = (datetime.now(timezone(timedelta(hours=7))).date() + timedelta(days=so_ngay)).isoformat() if so_ngay else "vinhvien"
+              chu_ky = ky(f"ISO-HODAP|{ma}|{han}".encode())
+
+          for lan in range(4):
+              try:
+                  tep = goi(f"{API}?ref={NHANH}")
+                  ds = doc(base64.b64decode(tep["content"]).decode("utf-8"))
+                  cu = next((x for x in ds if x[0] == ma), None)
+                  if thu_hoi and not cu:
+                      dung(f"Máy {ma} không có trong danh sách, không có gì để thu hồi.")
+                  if thu_hoi:
+                      moi = [x for x in ds if x[0] != ma]
+                  else:
+                      dong = (ma, han, chu_ky, ten or (cu[3] if cu else ""))
+                      moi = [dong if x is cu else x for x in ds if x is cu or x[0] != ma] + ([] if cu else [dong])
+                  goi(API, "PUT", {"message": f"Thu hoi quyen may {ma}" if thu_hoi else f"Duyet may {ma} (han: {han})", "branch": NHANH,
+                                   "sha": tep["sha"], "content": base64.b64encode(viet(moi).encode()).decode()})
+                  break
+              except urllib.error.HTTPError as e:
+                  if e.code != 409 or lan == 3:
+                      dung(f"GitHub báo lỗi {e.code}. Chưa ghi gì vào danh sách.")
+                  time.sleep(2)
+          if thu_hoi:
+              bao(f"✅ Đã thu hồi quyền máy {ma}.")
+          else:
+              bao(f"✅ Đã duyệt máy {ma}{', ' + ten if ten else ''}, thời hạn: {'vĩnh viễn' if han == 'vinhvien' else 'đến ' + '/'.join(reversed(han.split('-')))}.")
+              bao("Báo khách bấm 'Kiểm tra đã được duyệt' trong ISO-HODAP.")
+          bao(f"Danh sách hiện có {len(moi)} máy.")
