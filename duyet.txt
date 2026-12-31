@@ -1,0 +1,6 @@
+# DANH SACH DUYET ISO-HODAP
+# Moi dong: MA_MAY,HAN,CHU_KY. Chu ky RSA-2048 do tac gia ky, sua tay thi dong do khong con hieu luc.
+# Them hoac thu hoi quyen bang chuong trinh "DUYET_MAY_KHACH.exe" tren may tac gia.
+
+# KHACH: May chu cong cu - Phong CGCN3
+CAD-B044-7ACD-D353,vinhvien,gailMkWKVUCUjO1mrdyiig+XinTH/n+mDxNd732/zVIJ7+V6RZ4EWATzScZ575QtGIHRLwRfKNJRI5DCQbHW7Ax42/YBvxdvCdhwI3b0YYyE6NKd14QKeyA951uB+lb76hnAaJvadIa5OEPI/WAGknngEaUu8mbPXmkyJoJFY+bnoWKRfRm+lTTLEWLtGdZuooSjaQZG0GMTo32/aeShMGrmDSwBCIbNy3hIf+4uQe51WTkfDaTy4HiACcfevxmmvFeRBup0C+dVb41x20RrGUOISVx6K5gDQ3RQjFjcGWsJ4yL8zx+T3LPk00nfPBdcw+brp6rIq2UMmZlA7RMnvA==
