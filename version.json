@@ -3,5 +3,5 @@
     "date":  "2026-12-31",
     "zipFile":  "ISO-HODAP-v1.1.0-AutoCAD.zip",
     "downloadUrl":  "",
-    "notes":  "- Bo sung thanh cong cu 12 bieu tuong mau ISO-HODAP (Toolbar + MenuBar + Ribbon)\n- Them bang dieu chinh Layer, Mau, Be day net, LTSCALE (lenh CAIDAT)\n- Tu dong cai goi ISOHODAP.bundle cho AutoCAD 2012-2025+ va Menu_Phong.mnu cho AutoCAD 2007\n- Co che duyet ky so RSA-2048 qua duyet.txt tren GitHub (giong KQMAPVIET)"
+    "notes":  "- Bo sung thanh cong cu 12 bieu tuong mau ISO-HODAP (Toolbar + MenuBar chinh hang Autodesk)\n- Them bang dieu chinh Layer, Mau, Be day net, LTSCALE (lenh CAIDAT)\n- Tu dong cai goi ISOHODAP.bundle cho AutoCAD 2012-2025+ va Menu_Phong.mnu cho AutoCAD 2007\n- Co che duyet ky so RSA-2048 qua duyet.txt tren GitHub (giong KQMAPVIET)"
 }
